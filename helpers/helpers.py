@@ -22,18 +22,9 @@ def get_fake_name():
     new_name = faker.first_name()
     return new_name
 
-
-# @step("Удаление курьера")
-# def get_id_and_delete_courier(login, password):
-#     courier_id = get_courier_id(login, password)
-#     Api.delete_courier(courier_id)
-
-
-# def get_courier_id(login, password):
-#     r = Api.login_courier(login, password)
-#     r_json = r.json()
-#     return r_json.get("id")
-
+def get_token_and_delete_user(response):
+    token = api.get_token(response)
+    api.delete_user(token)
 
 def generate_random_string(length):
     letters = string.ascii_lowercase

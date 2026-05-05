@@ -1,6 +1,7 @@
 GENERAL_URL = "https://qa-stellarburgers.education-services.ru/api/"
 CREATE_USER_URL = GENERAL_URL + "auth/register"
 DELETE_USER_URL = GENERAL_URL + "auth/user"
+LOGIN_URL = GENERAL_URL + "auth/login"
 
 
 ALLURE_RESULT_CORRECT_CODE = "Код ответа верный"
@@ -8,3 +9,5 @@ ALLURE_RESULT_CORRECT_TEXT = "Текст ответа верный"
 
 USER_EXIST_TEXT = "User already exists"
 ERROR_REGISTER_TEXT = "{\"success\":false,\"message\":\"Email, password and name are required fields\"}"
+
+WRONG_DATA_TEXT = "{\"success\":false,\"message\":\"email or password are incorrect\"}"

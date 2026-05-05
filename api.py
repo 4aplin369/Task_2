@@ -3,10 +3,7 @@ import src.data as d
 
 from allure import step
 
-
-# class Api:
 @step("Создание пользователя")
-# @staticmethod
 def create_user(email, password, name):
     payload = {"email": email, "password": password, "name": name}
 
@@ -20,20 +17,13 @@ def create_user(email, password, name):
 
 
 @step("Получение токена")
-# @staticmethod
 def get_token(response):
-    # print(f"Status code: {response.status_code}")
-    # print(f"Response text: {response.text}")  # Посмотрим, что возвращает сервер
-    # print(f"Response headers: {response.headers}")
-
     full_token = response.json()["accessToken"]
     token = full_token.split(" ")[1]
-    # print(token)
     return token
 
 
 @step("Создание пользователя")
-# @staticmethod
 def create_user_with_payload(payload):
     response = requests.post(
         d.CREATE_USER_URL,
@@ -44,7 +34,6 @@ def create_user_with_payload(payload):
 
 
 @step("Удаление пользователя")
-# @staticmethod
 def delete_user(token):
     r = requests.delete(
         d.DELETE_USER_URL,
@@ -56,26 +45,24 @@ def delete_user(token):
     return r.text
 
 
-# @step("Логин курьера")
-# @staticmethod
-# def login_courier(self, login, password):
-#     payload = {"login": login, "password": password}
-#     response = requests.post(
-#         d.LOGIN_COURIER_URL,
-#         json=payload,
-#         headers={"Content-Type": "application/json"},
-#     )
-#     return response
+@step("Логин")
+def login_user(email, password):
+    payload = {"email": email, "password": password}
+    response = requests.post(
+        d.LOGIN_URL,
+        json=payload,
+        headers={"Content-Type": "application/json"},
+    )
+    return response
 
-# @step("Логин курьера")
-# @staticmethod
-# def login_courier_with_payload(self, payload):
-#     response = requests.post(
-#         d.LOGIN_COURIER_URL,
-#         json=payload,
-#         headers={"Content-Type": "application/json"},
-#     )
-#     return response
+@step("Логин")
+def login_user_with_payload(payload):
+    response = requests.post(
+        d.LOGIN_URL,
+        json=payload,
+        headers={"Content-Type": "application/json"},
+    )
+    return response
 
 # @step("Создание заказа")
 # @staticmethod
