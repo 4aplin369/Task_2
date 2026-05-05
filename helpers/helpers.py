@@ -22,9 +22,11 @@ def get_fake_name():
     new_name = faker.first_name()
     return new_name
 
+
 def get_token_and_delete_user(response):
     token = api.get_token(response)
     api.delete_user(token)
+
 
 def generate_random_string(length):
     letters = string.ascii_lowercase

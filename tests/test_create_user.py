@@ -36,7 +36,6 @@ class TestCreateUser:
 
         h.get_token_and_delete_user(response)
 
-
     @pytest.mark.parametrize(
         "no_data",
         ["email", "password", "name"],
@@ -78,5 +77,3 @@ class TestCreateUser:
             assert response.status_code == 403
         with allure.step(d.ALLURE_RESULT_CORRECT_TEXT):
             assert response.text == d.ERROR_REGISTER_TEXT
-
-

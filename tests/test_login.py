@@ -23,7 +23,6 @@ class TestLogin:
 
         h.get_token_and_delete_user(response)
 
-
     @pytest.mark.parametrize(
         "no_data",
         ["email", "password"],
@@ -75,7 +74,6 @@ class TestLogin:
             assert response.text == d.WRONG_DATA_TEXT
 
         h.get_token_and_delete_user(resp_for_delete)
-
 
     @allure.title("Логин с несуществующими данными")
     def test_login_user_not_exist(self):
