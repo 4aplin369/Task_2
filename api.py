@@ -90,6 +90,7 @@ def patch_user_with_payload_without_token(payload):
     return response
 
 
+@step("Получение всех ингредиентов")
 def get_ingredients():
     response = requests.get(
         d.INGREDIENTS_URL,
@@ -98,18 +99,20 @@ def get_ingredients():
     return response
 
 
+@step("Создание заказа без авторизации")
 def create_order(payload):
     response = requests.post(
-        d.CREATE_ORDER_URL,
+        d.ORDERS_URL,
         json=payload,
         headers={"Content-Type": "application/json"},
     )
     return response
 
 
+@step("Создание заказа с авторизацией")
 def create_order_with_auth(token, payload):
     response = requests.post(
-        d.CREATE_ORDER_URL,
+        d.ORDERS_URL,
         json=payload,
         headers={
             "Content-Type": "application/json",
@@ -119,20 +122,22 @@ def create_order_with_auth(token, payload):
     return response
 
 
-# @step("Создание заказа")
-# @staticmethod
-# def create_order(self, order_data):
-#     response = requests.post(
-#         d.CREATE_ORDER_URL,
-#         json=order_data,
-#         headers={"Content-Type": "application/json"},
-#     )
-#     return response
+@step("Получение списка заказов юзера без авторизации")
+def get_user_orders_list_no_auth():
+    response = requests.get(
+        d.ORDERS_URL,
+        headers={"Content-Type": "application/json"},
+    )
+    return response
 
-# @step("Получение списка заказов")
-# @staticmethod
-# def get_orders_list(self):
-#     response = requests.get(
-#         d.ORDERS_LIST_URL, headers={"Content-Type": "application/json"}
-#     )
-#     return response
+
+@step("Получение списка заказов юзера с авторизацией")
+def get_user_orders_list_with_auth(token):
+    response = requests.get(
+        d.ORDERS_URL,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {token}",
+        },
+    )
+    return response

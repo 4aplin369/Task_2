@@ -83,5 +83,3 @@ def get_random_ingredients():
         ]
     }
     return payload
-
-

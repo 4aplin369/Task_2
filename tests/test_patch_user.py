@@ -65,18 +65,7 @@ class TestPatchUser:
 
         with allure.step(d.ALLURE_RESULT_CORRECT_CODE):
             assert response.status_code == 401
-
         with allure.step(d.ALLURE_RESULT_CORRECT_TEXT):
-            assert response.text == d.PATCH_USER_ERROR_TEXT
+            assert response.text == d.NO_AUTH_ERROR_TEXT
 
         h.get_token_and_delete_user(resp_for_delete)
-
-
-# {"email": "ab123@test.com", "name": "Anna"}
-
-
-# Изменение данных пользователя:
-# с авторизацией,
-# без авторизации,
-# Для обеих ситуаций нужно проверить, что любое поле можно изменить.
-# Для неавторизованного пользователя — ещё и то, что система вернёт ошибку.

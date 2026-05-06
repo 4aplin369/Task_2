@@ -41,7 +41,7 @@ class TestCreateUser:
         ["email", "password", "name"],
         ids=["without_email", "without_password", "without_name"],
     )
-    @allure.title("Создание пользователя с неполными данными")
+    @allure.title("Создание юзера с неполными данными")
     def test_create_user_no_parameter(self, no_data):
         new_email = h.get_fake_email()
         new_password = h.get_fake_password()
@@ -62,7 +62,7 @@ class TestCreateUser:
         ["email", "password", "name"],
         ids=["empty_email", "empty_password", "empty_name"],
     )
-    @allure.title("Создание пользователя с пустой строкой в данных")
+    @allure.title("Создание юзера с пустой строкой в данных")
     def test_create_user_empty_string_in_data(self, no_data):
         new_email = h.get_fake_email()
         new_password = h.get_fake_password()
