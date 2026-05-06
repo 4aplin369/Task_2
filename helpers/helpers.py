@@ -2,8 +2,6 @@ import random
 import string
 import api
 from faker import Faker
-from allure import step
-
 
 faker = Faker()
 
@@ -34,38 +32,56 @@ def generate_random_string(length):
     return random_string
 
 
-# def register_new_courier_and_return_login_password():
+def get_random_bun_id():
+    r = api.get_ingredients()
+    buns = []
+    ingredients = r.json()["data"]
 
-#     login_pass = []
+    for ing in ingredients:
+        if ing["type"] == "bun":
+            buns.append(ing)
 
-#     login = generate_random_string(10)
-#     password = generate_random_string(10)
-#     first_name = generate_random_string(10)
+    random_bun = random.choice(buns)
 
-#     payload = {"login": login, "password": password, "firstName": first_name}
+    return random_bun["_id"]
 
-#     response = Api.create_courier_with_payload(payload)
 
-#     if response.status_code == 201:
-#         login_pass.append(login)
-#         login_pass.append(password)
-#         login_pass.append(first_name)
+def get_random_sauce_id():
+    r = api.get_ingredients()
+    sauces = []
+    ingredients = r.json()["data"]
 
-#     return login_pass
+    for ing in ingredients:
+        if ing["type"] == "sauce":
+            sauces.append(ing)
 
-# @step("Генерация данных для заказа")
-# def get_data_for_order():
-#     faker = Faker()
+    random_bun = random.choice(sauces)
 
-#     data_for_order = {
-#         "firstName": faker.first_name(),
-#         "lastName": faker.last_name(),
-#         "address": faker.address(),
-#         "metroStation": random.randint(1, 5),
-#         "phone": faker.phone_number(),
-#         "rentTime": random.randint(1, 5),
-#         "deliveryDate": str(faker.future_date(end_date="+10d")),
-#         "comment": faker.text(),
-#         "color": [""],
-#     }
-#     return data_for_order
+    return random_bun["_id"]
+
+
+def get_random_main_id():
+    r = api.get_ingredients()
+    mains = []
+    ingredients = r.json()["data"]
+
+    for ing in ingredients:
+        if ing["type"] == "sauce":
+            mains.append(ing)
+
+    random_bun = random.choice(mains)
+
+    return random_bun["_id"]
+
+
+def get_random_ingredients():
+    payload = {
+        "ingredients": [
+            f"{get_random_bun_id()}",
+            f"{get_random_sauce_id()}",
+            f"{get_random_main_id()}",
+        ]
+    }
+    return payload
+
+

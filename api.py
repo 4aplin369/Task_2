@@ -79,16 +79,45 @@ def patch_user_with_payload(token, payload):
     )
     return response
 
+
 @step("Попытка обновления данных юзера без токена")
 def patch_user_with_payload_without_token(payload):
     response = requests.patch(
         d.USER_URL,
         json=payload,
+        headers={"Content-Type": "application/json"},
+    )
+    return response
+
+
+def get_ingredients():
+    response = requests.get(
+        d.INGREDIENTS_URL,
+        headers={"Content-Type": "application/json"},
+    )
+    return response
+
+
+def create_order(payload):
+    response = requests.post(
+        d.CREATE_ORDER_URL,
+        json=payload,
+        headers={"Content-Type": "application/json"},
+    )
+    return response
+
+
+def create_order_with_auth(token, payload):
+    response = requests.post(
+        d.CREATE_ORDER_URL,
+        json=payload,
         headers={
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {token}",
         },
     )
     return response
+
 
 # @step("Создание заказа")
 # @staticmethod

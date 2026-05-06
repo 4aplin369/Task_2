@@ -23,20 +23,20 @@ class TestPatchUser:
 
         if no_data:
             payload.pop(no_data)
-    
+
         response = api.patch_user_with_payload(token, payload)
-    
+
         with allure.step(d.ALLURE_RESULT_CORRECT_CODE):
             assert response.status_code == 200
-    
+
         with allure.step(d.ALLURE_RESULT_CORRECT_TEXT):
             user_data = response.json()["user"]
-        
+
         if "email" in payload:
             assert user_data["email"] == payload["email"]
         else:
             assert user_data["email"] == new_email
-        
+
         if "name" in payload:
             assert user_data["name"] == payload["name"]
         else:
@@ -44,7 +44,6 @@ class TestPatchUser:
 
         h.get_token_and_delete_user(resp_for_delete)
 
-    
     @pytest.mark.parametrize(
         "no_data",
         ["", "email", "name"],
@@ -57,17 +56,16 @@ class TestPatchUser:
         new_name = h.get_fake_name()
 
         resp_for_delete = api.create_user(new_email, new_password, new_name)
-        token = api.get_token(resp_for_delete)
         payload = {"email": new_email + "1", "name": new_name + "a"}
 
         if no_data:
             payload.pop(no_data)
-    
+
         response = api.patch_user_with_payload_without_token(payload)
-    
+
         with allure.step(d.ALLURE_RESULT_CORRECT_CODE):
             assert response.status_code == 401
-    
+
         with allure.step(d.ALLURE_RESULT_CORRECT_TEXT):
             assert response.text == d.PATCH_USER_ERROR_TEXT
 

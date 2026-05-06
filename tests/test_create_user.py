@@ -34,7 +34,7 @@ class TestCreateUser:
         with allure.step(d.ALLURE_RESULT_CORRECT_TEXT):
             assert response.json()["message"] == d.USER_EXIST_TEXT
 
-        h.get_token_and_delete_user(response)
+        h.get_token_and_delete_user(resp_for_token)
 
     @pytest.mark.parametrize(
         "no_data",
